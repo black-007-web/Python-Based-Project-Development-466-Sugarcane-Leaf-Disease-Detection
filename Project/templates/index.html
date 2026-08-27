@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SugarcaneAI — Leaf Disease Classifier</title>
+    <link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="bg-layer"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <nav class="navbar">
+        <a href="/" class="nav-brand">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="logo" class="nav-logo">
+            <span>Sugarcane<strong>AI</strong></span>
+        </a>
+        <div class="nav-links">
+            <a href="/about">About</a>
+        </div>
+    </nav>
+
+    <main class="container landing-container">
+
+        <section class="hero">
+            <span class="hero-badge">🌿 3 Models · EfficientNetB0 · DenseNet201 · MobileNetV3</span>
+            <h1>Choose how you want to<br><span class="gradient-text">diagnose your leaf.</span></h1>
+            <p>Three ways to use the model — run all three together, pick one specifically, or explore how they compare.</p>
+        </section>
+
+        <section class="doors-grid">
+
+            <a href="/predict-all" class="door-card door-1">
+                <div class="door-icon-wrap">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
+                    </svg>
+                </div>
+                <span class="door-num">01</span>
+                <h2>Combined Prediction</h2>
+                <p>Run one image through all three models at once. See every prediction side by side, plus a consensus verdict.</p>
+                <span class="door-cta">Analyze with all models <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+
+            <a href="/predict-individual" class="door-card door-2">
+                <div class="door-icon-wrap">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="8" r="3.2" stroke="currentColor" stroke-width="1.6"/>
+                        <path d="M5 20C5 16.5 8 14.5 12 14.5C16 14.5 19 16.5 19 20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <span class="door-num">02</span>
+                <h2>Individual Prediction</h2>
+                <p>Pick a single model — EfficientNetB0, DenseNet201, or MobileNetV3 — and get a focused, single-model diagnosis.</p>
+                <span class="door-cta">Choose a model <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+
+            <a href="/compare" class="door-card door-3">
+                <div class="door-icon-wrap">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 20V10M11 20V4M18 20V14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <span class="door-num">03</span>
+                <h2>Model Comparison</h2>
+                <p>Explore accuracy, precision, recall, F1-score, and live inference speed across all three architectures.</p>
+                <span class="door-cta">View charts <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+
+        </section>
+
+        <section class="model-strip">
+            {% for key in model_order %}
+            <div class="model-chip" style="--chip-color: {{ models[key].color }}">
+                <span class="model-chip-dot"></span>
+                {{ models[key].display_name }}
+            </div>
+            {% endfor %}
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>CSE 466 — Python-Based Project Development · Sugarcane Leaf Disease Classification</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/landing.js') }}"></script>
+</body>
+</html>

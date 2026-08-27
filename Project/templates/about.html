@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About — SugarcaneAI</title>
+    <link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="bg-layer"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <nav class="navbar">
+        <a href="/" class="nav-brand">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="logo" class="nav-logo">
+            <span>Sugarcane<strong>AI</strong></span>
+        </a>
+        <div class="nav-links">
+            <a href="/" class="back-link">&larr; All doors</a>
+            <a href="/about" class="active">About</a>
+        </div>
+    </nav>
+
+    <main class="container about-container">
+        <section class="about-card">
+            <span class="hero-badge">About the project</span>
+            <h1>Precision agriculture,<br><span class="gradient-text">powered by deep learning.</span></h1>
+
+            <p>
+                Sugarcane supports sugar, ethanol, and biofuel production, and the
+                livelihood of millions of farmers worldwide. Its leaves are highly
+                susceptible to diseases such as Brown Rust, Brown Spot, Smut, Yellow
+                Leaf disease, and viral infections — many of which look visually
+                similar, making manual diagnosis slow and error-prone.
+            </p>
+
+            <p>
+                This tool compares three Convolutional Neural Networks built with
+                transfer learning — EfficientNetB0, DenseNet201, and MobileNetV3Large,
+                all pretrained on ImageNet — to classify a leaf image into one of
+                eleven categories, returning the predicted class alongside a live
+                confidence score.
+            </p>
+
+            <div class="divider"></div>
+
+            <h2>Three ways to use it</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <span class="step-num">01</span>
+                    <p><strong>Combined</strong> — run all 3 models on one image, see a consensus verdict.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">02</span>
+                    <p><strong>Individual</strong> — pick exactly one model for a focused result.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">03</span>
+                    <p><strong>Compare</strong> — explore accuracy, precision, recall, F1, and live inference speed.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">+</span>
+                    <p>All three share the same 11-class head and training data, for a fair comparison.</p>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <h2>Disease classes recognized</h2>
+            <div class="class-tags">
+                <span class="class-tag">Banded Chlorosis</span>
+                <span class="class-tag">Brown Rust</span>
+                <span class="class-tag">Brown Spot</span>
+                <span class="class-tag">Grassy Shoot</span>
+                <span class="class-tag">Pokkah Boeng</span>
+                <span class="class-tag">Sett Rot</span>
+                <span class="class-tag">Smut</span>
+                <span class="class-tag">Viral Disease</span>
+                <span class="class-tag">Yellow Leaf disease</span>
+                <span class="class-tag">Dried Leaves</span>
+                <span class="class-tag healthy">Healthy Leaves</span>
+            </div>
+
+            <div class="divider"></div>
+
+            <h2>Project info</h2>
+            <table class="info-table">
+                <tr><td>Course</td><td>Python-Based Project Development (CSE 466)</td></tr>
+                <tr><td>Semester</td><td>10</td></tr>
+                <tr><td>Group</td><td>Group No. 9</td></tr>
+                <tr><td>Dataset</td><td>Sugarcane Leaf Dataset (SLD) — Mendeley Data</td></tr>
+                <tr><td>Models</td><td>EfficientNetB0, DenseNet201, MobileNetV3Large (Transfer Learning)</td></tr>
+            </table>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>CSE 466 — Python-Based Project Development · Sugarcane Leaf Disease Classification</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Comparison — SugarcaneAI</title>
+    <link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+    <div class="bg-layer"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <nav class="navbar">
+        <a href="/" class="nav-brand">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="logo" class="nav-logo">
+            <span>Sugarcane<strong>AI</strong></span>
+        </a>
+        <div class="nav-links">
+            <a href="/" class="back-link">&larr; All doors</a>
+            <a href="/predict-all">Combined</a>
+            <a href="/predict-individual">Individual</a>
+        </div>
+    </nav>
+
+    <main class="container compare-container">
+        <section class="hero hero-compact">
+            <span class="hero-badge">Door 03 · Model Comparison</span>
+            <h1>Three architectures,<br><span class="gradient-text">one dataset.</span></h1>
+            <p>Accuracy, precision, recall, F1-score from your held-out test set, plus live inference speed measured on this machine.</p>
+        </section>
+
+        <div id="no-metrics-notice" class="error-box hidden" style="margin-bottom:1.5rem;">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M12 8V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="12" cy="16" r="1" fill="currentColor"/>
+            </svg>
+            <span>No evaluation metrics found yet. Run the metrics-export cell from your notebook's Milestone 11 to generate <code>saved_model/comparison_metrics.json</code> — showing live inference speed only for now.</span>
+        </div>
+
+        <section class="chart-card">
+            <h2>Evaluation Metrics</h2>
+            <div class="chart-wrap">
+                <canvas id="metrics-chart"></canvas>
+            </div>
+        </section>
+
+        <section class="metrics-table-card">
+            <table class="metrics-table" id="metrics-table">
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>Accuracy</th>
+                        <th>Precision</th>
+                        <th>Recall</th>
+                        <th>F1-Score</th>
+                    </tr>
+                </thead>
+                <tbody id="metrics-table-body"></tbody>
+            </table>
+        </section>
+
+        <section class="chart-card">
+            <div class="chart-card-header">
+                <h2>Prediction Rate <span class="chart-subtitle">(live, measured now)</span></h2>
+                <button id="run-benchmark-btn" class="reset-btn">Re-run benchmark</button>
+            </div>
+            <div class="chart-wrap chart-wrap-short">
+                <canvas id="speed-chart"></canvas>
+            </div>
+            <p class="chart-hint" id="benchmark-status">Running initial benchmark...</p>
+        </section>
+
+        <section class="chart-card">
+            <h2>Overall Profile <span class="chart-subtitle">(radar)</span></h2>
+            <div class="chart-wrap">
+                <canvas id="radar-chart"></canvas>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>CSE 466 — Python-Based Project Development · Sugarcane Leaf Disease Classification</p>
+    </footer>
+
+    <script>
+        window.MODEL_REGISTRY = {{ models | tojson }};
+        window.MODEL_ORDER = {{ model_order | tojson }};
+        window.COMPARISON_METRICS = {{ metrics_json | safe }};
+    </script>
+    <script src="{{ url_for('static', filename='js/compare.js') }}"></script>
+</body>
+</html>

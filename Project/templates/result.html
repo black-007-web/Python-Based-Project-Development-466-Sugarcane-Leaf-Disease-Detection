@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result — SugarcaneAI</title>
+    <link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="bg-layer"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <nav class="navbar">
+        <a href="/" class="nav-brand">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="logo" class="nav-logo">
+            <span>Sugarcane<strong>AI</strong></span>
+        </a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="result-card">
+            <div class="result-header"><h2>Diagnosis Result</h2></div>
+            <div class="result-content">
+                <div class="result-image-wrap">
+                    <img class="result-image" src="{{ image_url }}" alt="Analyzed leaf">
+                </div>
+                <div class="result-details">
+                    <p class="result-label">Predicted Class</p>
+                    <h3 class="predicted-class">{{ predicted_class }}</h3>
+                    <p class="result-label">Model Confidence</p>
+                    <p class="confidence-text">{{ confidence_percent }}</p>
+                    <a href="/" class="reset-btn">Back to doors</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>CSE 466 — Python-Based Project Development · Sugarcane Leaf Disease Classification</p>
+    </footer>
+
+</body>
+</html>
